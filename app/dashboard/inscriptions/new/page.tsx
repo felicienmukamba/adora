@@ -5,44 +5,47 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
+import { toast } from "sonner"
 
 export default function NewInscriptionPage() {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [isFetching, setIsFetching] = useState(true)
   const [students, setStudents] = useState<any[]>([])
   const [classes, setClasses] = useState<any[]>([])
   const [years, setYears] = useState<any[]>([])
 
   useEffect(() => {
-    fetch('/api/students')
-      .then(r => r.json())
-      .then(d => {
-        console.log("Students data:", d)
-        if (Array.isArray(d)) setStudents(d)
-      })
-      .catch(err => console.error("Error fetching students:", err))
-    
-    fetch('/api/classes')
-      .then(r => r.json())
-      .then(d => {
-        console.log("Classes data:", d)
-        if (Array.isArray(d)) setClasses(d)
-      })
-      .catch(err => console.error("Error fetching classes:", err))
-    
-    fetch('/api/academic-years')
-      .then(r => r.json())
-      .then(d => {
-        console.log("Academic years data:", d)
-        if (Array.isArray(d)) setYears(d)
-      })
-      .catch(err => console.error("Error fetching academic years:", err))
+    const fetchData = async () => {
+      setIsFetching(true)
+      try {
+        const [studentsRes, classesRes, yearsRes] = await Promise.all([
+          fetch('/api/students'),
+          fetch('/api/classes'),
+          fetch('/api/academic-years')
+        ])
+
+        const studentsData = await studentsRes.json()
+        const classesData = await classesRes.json()
+        const yearsData = await yearsRes.json()
+
+        if (Array.isArray(studentsData)) setStudents(studentsData)
+        if (Array.isArray(classesData)) setClasses(classesData)
+        if (Array.isArray(yearsData)) setYears(yearsData)
+      } catch (error) {
+        toast.error('Erreur lors du chargement des données')
+      } finally {
+        setIsFetching(false)
+      }
+    }
+
+    fetchData()
   }, [])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setIsLoading(true); setError(null)
+    setIsLoading(true)
+
     const fd = new FormData(e.currentTarget)
     
     const studentId = fd.get('studentId')
@@ -59,25 +62,32 @@ export default function NewInscriptionPage() {
       notes: notes || undefined,
     }
     
-    console.log("Form data being sent:", formData)
-    console.log("Raw form values:", { studentId, classId, academicYearId, enrollmentType, notes })
-    
     try {
       const res = await fetch('/api/enrollments', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       })
       
       const responseData = await res.json()
-      console.log("API response:", responseData)
       
-      if (!res.ok) { throw new Error(responseData.error || 'Erreur inconnue') }
-      router.push('/dashboard/inscriptions'); router.refresh()
-    } catch (err: any) { 
-      console.error("Form submission error:", err)
-      setError(err.message) 
+      if (!res.ok) {
+        toast.error(responseData.error || 'Erreur lors de l\'inscription')
+        return
+      }
+
+      toast.success('Inscription créée avec succès')
+      router.push('/dashboard/inscriptions')
+      router.refresh()
+    } catch (err: any) {
+      toast.error('Erreur lors de l\'inscription')
+    } finally {
+      setIsLoading(false)
     }
-    finally { setIsLoading(false) }
+  }
+
+  if (isFetching) {
+    return <div className="text-center py-12">Chargement...</div>
   }
 
   return (
@@ -89,7 +99,7 @@ export default function NewInscriptionPage() {
           <p className="text-sm text-gray-500">Inscrire ou réinscrire un élève dans une classe.</p>
         </div>
       </div>
-      {error && <div className="p-3 bg-red-50 text-red-600 rounded-md text-sm">{error}</div>}
+      
       <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow-sm border space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Élève *</label>

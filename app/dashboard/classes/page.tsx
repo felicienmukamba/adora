@@ -1,3 +1,4 @@
+"use client"
 import { getSession } from "@/lib/auth"
 import prisma from "@/lib/prisma"
 import { DashboardShell } from "@/components/dashboard-shell"

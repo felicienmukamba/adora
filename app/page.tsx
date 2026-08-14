@@ -120,7 +120,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 class="text-3xl font-bold mb-6">
+              <h2 className="text-3xl font-bold mb-6">
                 Situé au cœur de Bukavu
               </h2>
               <p className="text-lg opacity-90 mb-8">

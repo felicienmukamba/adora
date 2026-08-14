@@ -15,5 +15,5 @@ export default async function DashboardLayout({ children }: { children: React.Re
     role: session.user.role || 'USER'
   }
 
-  return <DashboardLayoutWrapper user={user}>{children}</DashboardLayoutWrapper>;
+  return <div user={user}>{children}</div>;
 }

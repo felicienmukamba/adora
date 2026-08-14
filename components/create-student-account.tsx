@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Key, CheckCircle, AlertCircle } from "lucide-react"
+import { toast } from "sonner"
 
 interface CreateStudentAccountProps {
   studentId: string
@@ -22,26 +23,27 @@ export function CreateStudentAccount({ studentId, hasAccount, accountActive, use
     password: '',
     confirmPassword: ''
   })
-  const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError(null)
-    setSuccess(false)
 
     if (!formData.username || !formData.password) {
-      setError("Tous les champs sont requis")
+      toast.error("Tous les champs sont requis")
+      return
+    }
+
+    if (formData.username.length < 3) {
+      toast.error("Le nom d'utilisateur doit contenir au moins 3 caractères")
       return
     }
 
     if (formData.password.length < 6) {
-      setError("Le mot de passe doit contenir au moins 6 caractères")
+      toast.error("Le mot de passe doit contenir au moins 6 caractères")
       return
     }
 
     if (formData.password !== formData.confirmPassword) {
-      setError("Les mots de passe ne correspondent pas")
+      toast.error("Les mots de passe ne correspondent pas")
       return
     }
 
@@ -60,16 +62,26 @@ export function CreateStudentAccount({ studentId, hasAccount, accountActive, use
       const data = await res.json()
 
       if (!res.ok) {
-        throw new Error(data.error || 'Erreur lors de la création du compte')
+        toast.error(data.error || 'Erreur lors de la création du compte')
+        return
       }
 
-      setSuccess(true)
+      toast.success('Compte élève créé avec succès')
       setIsEditing(false)
+      
+      // Reset form
+      setFormData({
+        username: formData.username,
+        password: '',
+        confirmPassword: ''
+      })
+      
+      // Reload page to show updated data
       setTimeout(() => {
         window.location.reload()
       }, 1500)
     } catch (err: any) {
-      setError(err.message)
+      toast.error(err.message || 'Erreur lors de la création du compte')
     } finally {
       setIsCreating(false)
     }
@@ -133,7 +145,9 @@ export function CreateStudentAccount({ studentId, hasAccount, accountActive, use
               onChange={(e) => setFormData({ ...formData, username: e.target.value })}
               placeholder="ex: jean.dupont2025"
               required
+              minLength={3}
             />
+            <p className="text-xs text-gray-500 mt-1">Minimum 3 caractères</p>
           </div>
 
           <div>
@@ -145,7 +159,9 @@ export function CreateStudentAccount({ studentId, hasAccount, accountActive, use
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               placeholder="Au moins 6 caractères"
               required
+              minLength={6}
             />
+            <p className="text-xs text-gray-500 mt-1">Minimum 6 caractères</p>
           </div>
 
           <div>
@@ -159,20 +175,6 @@ export function CreateStudentAccount({ studentId, hasAccount, accountActive, use
               required
             />
           </div>
-
-          {error && (
-            <div className="flex items-center gap-2 text-red-600 text-sm bg-red-50 p-2 rounded">
-              <AlertCircle className="h-4 w-4" />
-              {error}
-            </div>
-          )}
-
-          {success && (
-            <div className="flex items-center gap-2 text-green-600 text-sm bg-green-50 p-2 rounded">
-              <CheckCircle className="h-4 w-4" />
-              Compte créé avec succès !
-            </div>
-          )}
 
           <div className="flex gap-2">
             <Button type="submit" disabled={isCreating} className="flex-1">
