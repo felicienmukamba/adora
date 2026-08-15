@@ -10,10 +10,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
 
   const user = {
-    name: session.user.name || session.user.firstName + ' ' + session.user.lastName || 'Utilisateur',
+    name: session.user.name || 'Utilisateur',
     email: session.user.email || '',
     role: session.user.role || 'USER'
   }
 
-  return <div user={user}>{children}</div>;
+  return <DashboardLayoutWrapper user={user}>{children}</DashboardLayoutWrapper>;
 }

@@ -11,11 +11,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { logoutAction } from '@/app/actions/auth'
 
-const navGroups = [
+interface NavItem {
+  label: string
+  icon: any
+  href: string
+  count?: number
+}
+
+const navGroups: { label: string; items: NavItem[] }[] = [
   {
     label: 'PRINCIPAL',
     items: [
-      { label: 'Vue d'ensemble', icon: LayoutDashboard, href: '/dashboard' },
+      { label: "Vue d'ensemble", icon: LayoutDashboard, href: '/dashboard' },
       { label: 'Élèves', icon: Users, href: '/dashboard/eleves' },
       { label: 'Inscriptions', icon: ClipboardList, href: '/dashboard/inscriptions' },
       { label: 'Bulletins', icon: FileCheck2, href: '/dashboard/bulletins' },

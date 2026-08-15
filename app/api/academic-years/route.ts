@@ -20,8 +20,21 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const session = await getSession()
-    if (!session || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'ADMIN')) {
-      return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
+    console.log("Session in POST academic-years:", session)
+    
+    if (!session) {
+      console.error("No session found")
+      return NextResponse.json({ error: "Non autorisé - Pas de session" }, { status: 401 })
+    }
+    
+    if (!session.user || !session.user.role) {
+      console.error("Session user or role missing")
+      return NextResponse.json({ error: "Non autorisé - Utilisateur non valide" }, { status: 401 })
+    }
+
+    if (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'ADMIN') {
+      console.error("User role not authorized:", session.user.role)
+      return NextResponse.json({ error: "Non autorisé - Rôle insuffisant" }, { status: 401 })
     }
 
     const body = await req.json()
@@ -45,8 +58,9 @@ export async function POST(req: Request) {
     })
 
     return NextResponse.json(year, { status: 201 })
-  } catch (error) {
-    return NextResponse.json({ error: "Erreur lors de la création" }, { status: 500 })
+  } catch (error: any) {
+    console.error("Error in POST academic-years:", error)
+    return NextResponse.json({ error: error.message || "Erreur lors de la création" }, { status: 500 })
   }
 }
 

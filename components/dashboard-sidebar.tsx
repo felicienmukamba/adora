@@ -8,7 +8,6 @@ import { toast } from "sonner"
 import { 
   Users, 
   GraduationCap, 
-  FileText, 
   BookOpen, 
   Calendar,
   Settings,
@@ -19,9 +18,19 @@ import {
   FolderOpen,
   Archive,
   ClipboardList,
-  FileCheck,
   Receipt,
-  User
+  User,
+  LayoutDashboard,
+  FileCheck2,
+  Layers,
+  BookOpenCheck,
+  UserRound,
+  Pencil,
+  FileBarChart,
+  ShieldCheck,
+  TrendingUp,
+  Search,
+  Bell
 } from "lucide-react"
 import { 
   Sidebar, 
@@ -41,6 +50,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Input } from "@/components/ui/input"
 
 interface DashboardSidebarProps {
   user: {
@@ -51,56 +61,57 @@ interface DashboardSidebarProps {
 }
 
 const getMenuItemsByRole = (role: string) => {
-  const commonItems = [
-    { title: "Tableau de bord", url: "/dashboard", icon: Home },
+  const principalItems = [
+    { title: "Vue d'ensemble", url: "/dashboard", icon: LayoutDashboard },
+    { title: "Élèves", url: "/dashboard/eleves", icon: Users },
+    { title: "Inscriptions", url: "/dashboard/inscriptions", icon: ClipboardList },
+    { title: "Bulletins", url: "/dashboard/bulletins", icon: FileCheck2 },
   ]
 
-  const adminItems = [
-    { title: "Utilisateurs", url: "/dashboard/utilisateurs", icon: Users },
-    { title: "Rôles", url: "/dashboard/roles", icon: User },
-    { title: "Paramètres", url: "/dashboard/parametres", icon: Settings },
-  ]
-
-  const studentItems = [
-    { title: "Élèves", url: "/dashboard/eleves", icon: GraduationCap },
-    { title: "Inscriptions", url: "/dashboard/inscriptions", icon: UserPlus },
-    { title: "Classes", url: "/dashboard/classes", icon: Building2 },
-    { title: "Sections", url: "/dashboard/sections", icon: FolderOpen },
-  ]
-
-  const academicItems = [
-    { title: "Cours", url: "/dashboard/cours", icon: BookOpen },
-    { title: "Affectations", url: "/dashboard/affectations", icon: ClipboardList },
-    { title: "Notes", url: "/dashboard/notes", icon: FileCheck },
-    { title: "Bulletins", url: "/dashboard/bulletins", icon: FileText },
+  const scolariteItems = [
+    { title: "Années scolaires", url: "/dashboard/annees-scolaires", icon: Calendar },
+    { title: "Sections", url: "/dashboard/sections", icon: Layers },
+    { title: "Classes", url: "/dashboard/classes", icon: BookOpen },
+    { title: "Cours", url: "/dashboard/cours", icon: BookOpenCheck },
     { title: "Périodes", url: "/dashboard/periodes", icon: Calendar },
+    { title: "Affectations", url: "/dashboard/affectations", icon: UserRound },
+    { title: "Saisie des notes", url: "/dashboard/notes", icon: Pencil },
   ]
 
   const archiveItems = [
-    { title: "Documents", url: "/dashboard/documents", icon: FolderOpen },
-    { title: "Retraits", url: "/dashboard/retraits", icon: Archive },
-    { title: "Audit", url: "/dashboard/audit", icon: Receipt },
+    { title: "Documents", url: "/dashboard/documents", icon: Archive },
+    { title: "Retraits", url: "/dashboard/retraits", icon: FileBarChart },
+    { title: "Journal d'audit", url: "/dashboard/audit", icon: ShieldCheck },
+  ]
+
+  const adminItems = [
+    { title: "Utilisateurs", url: "/dashboard/utilisateurs", icon: UserRound },
+    { title: "Rôles", url: "/dashboard/roles", icon: BookOpen },
+    { title: "Rapports", url: "/dashboard/rapports", icon: TrendingUp },
+    { title: "Paramètres", url: "/dashboard/parametres", icon: Settings },
+    { title: "Profil", url: "/dashboard/profil", icon: UserRound },
   ]
 
   const menuItems = [
     {
-      title: "Général",
-      items: [...commonItems, ...(role === 'SUPER_ADMIN' || role === 'ADMIN' ? adminItems : [])]
-    },
-    {
-      title: "Étudiants",
-      items: studentItems,
+      title: "PRINCIPAL",
+      items: principalItems,
       roles: ['SUPER_ADMIN', 'ADMIN', 'DIRECTOR', 'TEACHER']
     },
     {
-      title: "Académique",
-      items: academicItems,
+      title: "SCOLARITÉ",
+      items: scolariteItems,
       roles: ['SUPER_ADMIN', 'ADMIN', 'DIRECTOR', 'TEACHER']
     },
     {
-      title: "Archives",
+      title: "ARCHIVES",
       items: archiveItems,
       roles: ['SUPER_ADMIN', 'ADMIN', 'ARCHIVE_AGENT']
+    },
+    {
+      title: "ADMIN",
+      items: adminItems,
+      roles: ['SUPER_ADMIN', 'ADMIN']
     }
   ]
 
@@ -127,7 +138,7 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
-        <div className="flex items-center gap-2 font-bold text-lg">
+        <div className="flex items-center gap-2 font-bold text-lg p-2">
           <GraduationCap className="h-6 w-6" />
           <span>Collège Adora</span>
         </div>
@@ -143,11 +154,12 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
                     <SidebarMenuButton 
                       isActive={pathname === item.url}
                       tooltip={item.title}
+                      render={<Link href={item.url} />}
                     >
-                      <Link href={item.url} className="flex items-center gap-2">
+                      <div className="flex items-center gap-2">
                         <item.icon />
                         <span>{item.title}</span>
-                      </Link>
+                      </div>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -164,15 +176,15 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
                 <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col">
-                <span className="text-sm font-medium">{user.name}</span>
-                <span className="text-xs text-muted-foreground">{user.role}</span>
+                <span className="text-sm font-medium truncate max-w-[150px]">{user.name}</span>
+                <span className="text-xs text-muted-foreground truncate max-w-[150px]">{user.role}</span>
               </div>
             </div>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Button
               variant="ghost"
-              className="w-full justify-start"
+              className="w-full justify-start text-destructive hover:bg-destructive/10 hover:text-destructive"
               onClick={handleLogout}
             >
               <LogOut className="mr-2 h-4 w-4" />
@@ -190,15 +202,21 @@ export function DashboardLayoutWrapper({ children, user }: { children: React.Rea
     <SidebarProvider>
       <DashboardSidebar user={user} />
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b bg-background/95 px-4 backdrop-blur md:px-8">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mr-2 h-4" />
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-medium">{user.name}</span>
-            <span className="text-xs text-muted-foreground">({user.role})</span>
+          <div className="relative hidden max-w-md flex-1 md:block">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input aria-label="Recherche globale" className="pl-9 h-9" placeholder="Rechercher un élève, document…" />
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <button className="hidden items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium sm:flex" type="button">2025–2026 <span className="text-muted-foreground text-xs">▼</span></button>
+            <Button aria-label="Notifications" size="icon" variant="ghost" className="h-9 w-9">
+              <Bell className="size-4" />
+            </Button>
           </div>
         </header>
-        <div className="flex flex-1 flex-col gap-4 p-4">
+        <div className="flex flex-1 flex-col gap-4 p-4 md:p-8">
           {children}
         </div>
       </SidebarInset>

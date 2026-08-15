@@ -1,25 +1,13 @@
 import { getSession } from "@/lib/auth"
-import prisma from "@/lib/prisma"
 import { DashboardShell } from "@/components/dashboard-shell"
-import { DataTable } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { PlusCircle } from "lucide-react"
+import { AcademicYearsClient } from "@/components/academic-years-client"
 
 export default async function AnneesScolairesPage() {
   const session = await getSession()
   const user = session?.user
-
-  const years = await prisma.academicYear.findMany({ orderBy: { startDate: 'desc' } })
-
-  const data = years.map(y => ({
-    id: y.id,
-    name: y.name,
-    startDate: y.startDate.toLocaleDateString('fr-FR'),
-    endDate: y.endDate.toLocaleDateString('fr-FR'),
-    isCurrent: y.isCurrent,
-    status: y.status,
-  }))
 
   return (
     <DashboardShell
@@ -34,7 +22,7 @@ export default async function AnneesScolairesPage() {
         </Link>
       }
     >
-      <DataTable columns={[]} data={data} searchKey="" searchPlaceholder="Rechercher une année..." />
+      <AcademicYearsClient />
     </DashboardShell>
   )
 }

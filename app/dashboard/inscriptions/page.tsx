@@ -1,3 +1,5 @@
+"use client"
+
 import { getSession } from "@/lib/auth"
 import { DashboardShell } from "@/components/dashboard-shell"
 import { Button } from "@/components/ui/button"
