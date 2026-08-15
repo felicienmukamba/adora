@@ -9,6 +9,27 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith('/api')) {
     return NextResponse.next()
   }
+
+  // Vérifier les routes étudiantes
+  if (pathname.startsWith('/students/portal')) {
+    const studentToken = request.cookies.get('student_token');
+    if (!studentToken) {
+      return NextResponse.redirect(new URL('/students/login', request.url));
+    }
+    return NextResponse.next();
+  }
+  
+  if (pathname === '/students/login') {
+    const studentToken = request.cookies.get('student_token');
+    if (studentToken) {
+      return NextResponse.redirect(new URL('/students/portal', request.url));
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname.startsWith('/students')) {
+    return NextResponse.next();
+  }
   
   // Public routes that don't require authentication
   const publicRoutes = ['/login', '/register']
