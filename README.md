@@ -4,7 +4,19 @@ Une application web moderne, sécurisée et performante conçue pour digitaliser
 
 ---
 
-## 📌 Sommaire
+## 📚 Guides & Documentation
+
+📖 **Guides Principaux**
+- 🚀 [Guide d'Installation Complet](GUIDE_INSTALLATION.md) - Installation détaillée avec approche pédagogique
+- 👨‍💻 [Guide du Développeur](GUIDE_DEVELOPPEUR.md) - Guide complet avec approche par compétences et situations
+- ⚡ [Démarrage Rapide](QUICKSTART.md) - Installation en 5 minutes
+- 📋 [Résumé du Projet](PROJECT_SUMMARY.md) - Vue d'ensemble technique
+- 🔧 [Guide d'Implémentation](IMPLEMENTATION.md) - Détails techniques
+- 👤 [Guide Utilisateur](GUIDE_UTILISATEUR_COLLEGE_ADORA.md) - Guide pour les utilisateurs finaux
+
+---
+
+## �📌 Sommaire
 - [Aperçu de l'application](#-aperçu-de-lapplication)
 - [Fonctionnalités clés](#-fonctionnalités-clés)
 - [Architecture & Stack Technique](#-architecture--stack-technique)
