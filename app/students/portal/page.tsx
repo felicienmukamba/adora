@@ -175,14 +175,16 @@ export default async function StudentPortalPage() {
                         {new Date(doc.createdAt).toLocaleDateString('fr-FR')}
                       </TableCell>
                       <TableCell>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => window.open(doc.fileUrl, '_blank')}
+                        <a
+                          href={doc.fileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                         >
-                          <Download className="mr-2 h-4 w-4" />
-                          Télécharger
-                        </Button>
+                          <Button variant="outline" size="sm">
+                            <Download className="mr-2 h-4 w-4" />
+                            Télécharger
+                          </Button>
+                        </a>
                       </TableCell>
                     </TableRow>
                   ))}
