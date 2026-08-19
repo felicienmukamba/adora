@@ -5,8 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { FileText, Download, GraduationCap, Calendar, User, LogOut } from "lucide-react"
-import Link from "next/link"
+import { FileText, Download, GraduationCap, Calendar, User } from "lucide-react"
+import { StudentLogoutButton } from "@/components/student-logout-button"
 
 export default async function StudentPortalPage() {
   const session = await getStudentSession()
@@ -54,12 +54,7 @@ export default async function StudentPortalPage() {
               <span className="text-sm text-gray-600">
                 {student.firstName} {student.lastName}
               </span>
-              <Link href="/students/login">
-                <Button variant="outline" size="sm">
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Déconnexion
-                </Button>
-              </Link>
+              <StudentLogoutButton />
             </div>
           </div>
         </div>
