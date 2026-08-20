@@ -3,10 +3,9 @@ import { getStudentSession } from "@/lib/student-auth"
 import prisma from "@/lib/prisma"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { FileText, Download, GraduationCap, Calendar, User } from "lucide-react"
+import { GraduationCap, Calendar, User, FileText } from "lucide-react"
 import { StudentLogoutButton } from "@/components/student-logout-button"
+import { StudentDocumentsClient } from "@/components/student-documents-client"
 
 export default async function StudentPortalPage() {
   const session = await getStudentSession()
@@ -145,47 +144,7 @@ export default async function StudentPortalPage() {
             <CardDescription>Accédez à vos bulletins, certificats et autres documents scolaires</CardDescription>
           </CardHeader>
           <CardContent>
-            {student.schoolDocuments.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
-                Aucun document disponible
-              </div>
-            ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Document</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {student.schoolDocuments.map((doc) => (
-                    <TableRow key={doc.id}>
-                      <TableCell className="font-medium">{doc.title}</TableCell>
-                      <TableCell>
-                        <Badge variant="outline">{doc.documentType.name}</Badge>
-                      </TableCell>
-                      <TableCell>
-                        {new Date(doc.createdAt).toLocaleDateString('fr-FR')}
-                      </TableCell>
-                      <TableCell>
-                        <a
-                          href={doc.fileUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Button variant="outline" size="sm">
-                            <Download className="mr-2 h-4 w-4" />
-                            Télécharger
-                          </Button>
-                        </a>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            )}
+            <StudentDocumentsClient documents={student.schoolDocuments} />
           </CardContent>
         </Card>
       </div>

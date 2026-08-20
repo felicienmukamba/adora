@@ -10,6 +10,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
+  // Allow private file uploads without authentication
+  if (pathname.startsWith('/private/uploads')) {
+    return NextResponse.next()
+  }
+
   // Vérifier les routes étudiantes
   if (pathname.startsWith('/students/portal')) {
     const studentToken = request.cookies.get('student_token');

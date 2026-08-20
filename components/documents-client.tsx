@@ -75,7 +75,8 @@ export function DocumentsClient() {
   }
 
   const handleDownload = (document: Document) => {
-    window.open(document.fileUrl, '_blank')
+    const filePath = document.fileUrl.replace('/private/uploads/', '')
+    window.open(`/api/files/${filePath}`, '_blank')
   }
 
   const formatFileSize = (bytes: number) => {
