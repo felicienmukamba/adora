@@ -74,23 +74,8 @@ export function DocumentsClient() {
     }
   }
 
-  const handleDownload = async (document: Document) => {
-    try {
-      const res = await fetch(document.fileUrl)
-      if (!res.ok) throw new Error('Erreur lors du téléchargement')
-      
-      const blob = await res.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = document.fileName
-      document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      document.body.removeChild(a)
-    } catch (error) {
-      toast.error('Erreur lors du téléchargement')
-    }
+  const handleDownload = (document: Document) => {
+    window.open(document.fileUrl, '_blank')
   }
 
   const formatFileSize = (bytes: number) => {

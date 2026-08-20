@@ -38,7 +38,6 @@ const navGroups = [
       { label: 'Vue d’ensemble', icon: LayoutDashboard, href: 'overview' },
       { label: 'Élèves', icon: Users, href: 'students' },
       { label: 'Inscriptions', icon: ClipboardList, href: 'enrollments' },
-      { label: 'Bulletins', icon: FileCheck2, href: 'bulletins' },
     ],
   },
   {
@@ -63,7 +62,6 @@ const moduleCopy: Record<string, { title: string; description: string }> = {
   overview: { title: 'Vue d’ensemble', description: 'Suivi global de la scolarité et des archives du Collège Adora.' },
   students: { title: 'Gestion des élèves', description: 'Consultez, recherchez et gérez les dossiers des élèves.' },
   enrollments: { title: 'Registre des inscriptions', description: 'Suivi des inscriptions et des statuts académiques.' },
-  bulletins: { title: 'Gestion des bulletins', description: 'Préparation, validation et publication des résultats.' },
   documents: { title: 'Centre d’archives', description: 'Pièces scolaires numérisées et classées par élève.' },
   withdrawals: { title: 'Cahier de retrait', description: 'Suivi des dossiers sortis, retournés et en retard.' },
   audit: { title: 'Journal d’audit', description: 'Historique des actions sensibles effectuées dans le système.' },

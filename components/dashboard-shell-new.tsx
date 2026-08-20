@@ -25,7 +25,6 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { label: "Vue d'ensemble", icon: LayoutDashboard, href: '/dashboard' },
       { label: 'Élèves', icon: Users, href: '/dashboard/eleves' },
       { label: 'Inscriptions', icon: ClipboardList, href: '/dashboard/inscriptions' },
-      { label: 'Bulletins', icon: FileCheck2, href: '/dashboard/bulletins' },
     ],
   },
   {

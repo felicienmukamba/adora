@@ -5,10 +5,10 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { signOut } from "next-auth/react"
 import { toast } from "sonner"
-import { 
-  Users, 
-  GraduationCap, 
-  BookOpen, 
+import {
+  Users,
+  GraduationCap,
+  BookOpen,
   Calendar,
   Settings,
   LogOut,
@@ -32,17 +32,17 @@ import {
   Search,
   Bell
 } from "lucide-react"
-import { 
-  Sidebar, 
-  SidebarContent, 
-  SidebarFooter, 
-  SidebarGroup, 
-  SidebarGroupContent, 
-  SidebarGroupLabel, 
-  SidebarHeader, 
-  SidebarMenu, 
-  SidebarMenuButton, 
-  SidebarMenuItem, 
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
   SidebarInset
@@ -65,17 +65,12 @@ const getMenuItemsByRole = (role: string) => {
     { title: "Vue d'ensemble", url: "/dashboard", icon: LayoutDashboard },
     { title: "Élèves", url: "/dashboard/eleves", icon: Users },
     { title: "Inscriptions", url: "/dashboard/inscriptions", icon: ClipboardList },
-    { title: "Bulletins", url: "/dashboard/bulletins", icon: FileCheck2 },
   ]
 
   const scolariteItems = [
     { title: "Années scolaires", url: "/dashboard/annees-scolaires", icon: Calendar },
     { title: "Sections", url: "/dashboard/sections", icon: Layers },
     { title: "Classes", url: "/dashboard/classes", icon: BookOpen },
-    { title: "Cours", url: "/dashboard/cours", icon: BookOpenCheck },
-    { title: "Périodes", url: "/dashboard/periodes", icon: Calendar },
-    { title: "Affectations", url: "/dashboard/affectations", icon: UserRound },
-    { title: "Saisie des notes", url: "/dashboard/notes", icon: Pencil },
   ]
 
   const archiveItems = [
@@ -151,7 +146,7 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
               <SidebarMenu>
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.url}>
-                    <SidebarMenuButton 
+                    <SidebarMenuButton
                       isActive={pathname === item.url}
                       tooltip={item.title}
                       render={<Link href={item.url} />}
